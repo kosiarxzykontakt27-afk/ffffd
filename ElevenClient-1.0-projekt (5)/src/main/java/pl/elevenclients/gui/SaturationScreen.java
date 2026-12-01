@@ -96,7 +96,7 @@ public class SaturationScreen extends Screen {
         slider(c, lmx, lmy, 88, "Nasycenie", ElevenConfig.satValue, 0f, 3f, "%.2f", dragSat);
         slider(c, lmx, lmy, 112, "\u017bywo\u015b\u0107", ElevenConfig.vibValue, 0f, 1f, "%.2f", dragVib);
         slider(c, lmx, lmy, 136, "Kontrast", ElevenConfig.contrValue, 0f, 2f, "%.2f", dragContr);
-        float gamma = (float) MinecraftClient.getInstance().options.getGamma().getValue();
+        float gamma = MinecraftClient.getInstance().options.getGamma().getValue().floatValue();
         slider(c, lmx, lmy, 160, "Jasno\u015b\u0107", gamma, 0f, 1f, "%.2f", dragBright);
         Draw.text(c, textRenderer, "Nasycenie / \u017bywo\u015b\u0107 / Kontrast wymagaj\u0105 shadera - na razie tylko zapisuj\u0105 si\u0119.",
                 18, 182, 0xFF62626E, 0.65f);
