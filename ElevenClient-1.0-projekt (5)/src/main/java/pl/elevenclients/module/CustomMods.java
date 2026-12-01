@@ -243,15 +243,27 @@ public final class CustomMods {
             int accent = 0xFF000000 | pl.elevenclients.config.ElevenConfig.accent;
             int bg = (int) (pl.elevenclients.config.ElevenConfig.hudOpacity * 255f) << 24;
 
-            Draw.roundBorder(c, x1, y1, x2, y2, 8, bg | 0x101418, Draw.fade(accent, 0.45f));
-            Draw.round(c, x1, y1, x2, y1 + 16, 8, accent);
-            c.fill(x1, y1 + 10, x2, y1 + 16, accent);
-            Draw.textC(c, mc.textRenderer, "Zapasy", (x1 + x2) / 2f, y1 + 4, 0xFFFFFFFF, 0.9f);
+           int border = Draw.fade(accent, 0.45f);
+c.fill(x1, y1, x2, y2, bg | 0x00101418);
+c.fill(x1, y1, x2, y1 + 16, accent);
 
-            for (int i = 0; i < have.size(); i++) {
-                int cx = x1 + pad + (i % cols) * cell, cy = y1 + 18 + pad + (i / cols) * cell;
-                ItemStack st = new ItemStack(have.get(i), owned.applyAsInt(have.get(i)));
-                Draw.round(c, cx - 2, cy - 2, cx + 18, cy + 18, 4, 0x66000000);
+c.drawCenteredTextWithShadow(
+        mc.textRenderer,
+        "Zapasy",
+        (x1 + x2) / 2,
+        y1 + 4,
+        0xFFFFFFFF
+);
+
+for (int i = 0; i < have.size(); i++) {
+    int cx = x1 + pad + (i % cols) * cell;
+    int cy = y1 + 18 + pad + (i / cols) * cell;
+
+    ItemStack st = new ItemStack(have.get(i), owned.applyAsInt(have.get(i)));
+    c.fill(cx - 2, cy - 2, cx + 18, cy + 18, 0x66000000);
+    c.drawItem(st, cx, cy);
+    c.drawStackOverlay(mc.textRenderer, st, cx, cy);
+}
                 c.drawItem(st, cx, cy);
                 c.drawStackOverlay(mc.textRenderer, st, cx, cy);
             }
